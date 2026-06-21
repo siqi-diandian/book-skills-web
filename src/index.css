@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+
+/* 书籍卡片纹理 */
+.book-texture {
+  background: linear-gradient(135deg, #fff 0%, #f8fafc 50%, #fff 100%);
+  border: 1px solid rgba(30, 58, 138, 0.08);
+}
+
+/* 金句引用块 */
+.quote-block {
+  border-left: 4px solid #3B82F6;
+  background: linear-gradient(90deg, rgba(59,130,246,0.06) 0%, transparent 100%);
+}
+
+/* 涟漪按钮 */
+.ripple-btn {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 10%, transparent 10%);
+  transform: scale(10);
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.5s;
+}
+.ripple-btn:active::after {
+  transform: scale(0);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* 打字光标 */
+.typing-cursor::after {
+  content: '▊';
+  animation: pulseSoft 1s ease-in-out infinite;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
