@@ -1,0 +1,19 @@
+# Netlify 部署配置
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# API 函数路由
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+
+# SPA fallback：所有非 API 请求返回 index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
